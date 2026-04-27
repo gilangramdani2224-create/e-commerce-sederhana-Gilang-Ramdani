@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICELAND SPORT - Toko Olahraga Terpercaya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #198754, #146c43);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(25,135,84,0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: #222;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #198754;
+            text-shadow: 0 0 10px rgba(25,135,84,0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400&q=80') center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #198754;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #198754, #146c43);
+            border-radius: 2px;
+        }
+
+        /* Products Grid */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #198754, #146c43);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(25,135,84,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .price {
+            color: #198754;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #198754, #146c43);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            box-shadow: 0 4px 15px rgba(25,135,84,0.3);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #146c43, #198754);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(25,135,84,0.4);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .cart-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .close-cart {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-cart:hover {
+            color: #198754;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #222, #333);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                font-size: 1.8rem;
+                height: 300px;
+            }
+            
+            nav a {
+                margin: 0 1rem;
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🏆 ICELAND SPORT</h1>
+        <p>Toko Perlengkapan Olahraga Terbaik #1</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">🏠 Home</a>
+        <a href="#products">🛒 Produk</a>
+        <a href="#categories">📂 Kategori</a>
+        <a href="#contact">📞 Kontak</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div>🔥 Promo Diskon Hingga 50% Semua Produk! 🔥</div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="container">
+        <h2 class="section-title" id="products">Produk Populer</h2>
+        
+        <div class="products">
+            <!-- Sepatu Lari -->
+            <div class="card">
+                <img src="sepatu.jpeg" alt="Sepatu Lari" onerror="this.src='https://via.placeholder.com/300x220/198754/FFFFFF?text=Sepatu+Lari'">
+                <h3>Sepatu Lari Pro</h3>
+                <p class="price">Rp 400.000</p>
+                <button class="btn" onclick="addToCart('Sepatu Lari Pro', 400000)">🛒 Tambah Keranjang</button>
+            </div>
+
+            <!-- Bola Sepak -->
+            <div class="card">
+                <img src="bola.jpeg" alt="Bola Sepak" onerror="this.src='https://via.placeholder.com/300x220/198754/FFFFFF?text=Bola+Sepak'">
+                <h3>Bola Sepak Official</h3>
+                <p class="price">Rp 150.000</p>
+                <button class="btn" onclick="addToCart('Bola Sepak Official', 150000)">🛒 Tambah Keranjang</button>
+            </div>
+
+            <!-- Raket Badminton -->
+            <div class="card">
+                <img src="raket.jpeg" alt="Raket Badminton" onerror="this.src='https://via.placeholder.com/300x220/198754/FFFFFF?text=Raket'">
+                <h3>Raket Badminton Carbon</h3>
+                <p class="price">Rp 220.000</p>
+                <button class="btn" onclick="addToCart('Raket Badminton Carbon', 220000)">🛒 Tambah Keranjang</button>
+            </div>
+
+            <!-- Dumbbell -->
+            <div class="card">
+                <img src="dumbble.jpeg" alt="Dumbbell 5kg" onerror="this.src='https://via.placeholder.com/300x220/198754/FFFFFF?text=Dumbbell'">
+                <h3>Dumbbell 5kg</h3>
+                <p class="price">Rp 130.000</p>
+                <button class="btn" onclick="addToCart('Dumbbell 5kg', 130000)">🛒 Tambah Keranjang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+            <h2>🛒 Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div id="totalPrice" style="font-size: 1.5rem; font-weight: bold; text-align: center; margin: 1rem 0; color: #198754;"></div>
+            <button class="btn" style="width: 100%; font-size: 1.2rem;" onclick="checkout()">✅ Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <p>&copy; 2026 <strong>ICELAND SPORT</strong> | Toko Olahraga Terpercaya | All Rights Reserved</p>
+            <p>📞 WhatsApp: 0812-3456-7890 | 📍 Bandung-Katapang</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price, quantity: 1 });
+            updateCart();
+            alert(`✅ ${name} ditambahkan ke keranjang!`);
+        }
+
+        function updateCart() {
+            const cartCount = document.querySelector('.cart-count') || { textContent: 0 };
+            const cartItems = document.getElementById('cartItems');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; font-style: italic;">Keranjang kosong</p>';
+                totalPrice.textContent = 'Total: Rp 0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #eee;';
+                cartItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</small>
+                    </div>
+                    <div>
+                        <strong>Rp ${itemTotal.toLocaleString('id-ID')}</strong><br>
+                        <button onclick="removeFromCart(${index})" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 5px;">🗑️ Hapus</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            totalPrice.textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+            updateCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('❌ Keranjang kosong!');
+                return;
+            }
+            alert('🎉 Terima kasih! Pesanan Anda berhasil diproses. Kami akan hubungi via WhatsApp.');
+            cart = [];
+            toggleCart();
+        }
+
+        // Tutup modal klik luar
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) toggleCart();
+        }
+    </script>
+</body>
+</html>
